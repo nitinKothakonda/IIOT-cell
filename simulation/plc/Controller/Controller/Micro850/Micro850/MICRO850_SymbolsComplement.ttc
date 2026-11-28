@@ -1,0 +1,12 @@
+[BEGIN FB INPUTS]
+I1=micro850.micro850.prog1/tp_emit.in,0x131B,BOOL
+I2=micro850.micro850.prog1/tp_emit.pt,0x133C,TIME
+I3=micro850.micro850.prog1/ton_1.in,0x131A,BOOL
+I4=micro850.micro850.prog1/ton_1.pt,0x132C,TIME
+I5=micro850.micro850.prog1/ton_hold.in,0x131C,BOOL
+I6=micro850.micro850.prog1/ton_hold.pt,0x1334,TIME
+I7=micro850.micro850.prog1/ton_safe.in,0x48C,BOOL
+I8=micro850.micro850.prog1/ton_safe.pt,0x1338,TIME
+I9=micro850.micro850.prog1/ton_sort.in,0x131D,BOOL
+I10=micro850.micro850.prog1/ton_sort.pt,0x1330,TIME
+[END]

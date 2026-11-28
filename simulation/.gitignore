@@ -1,0 +1,6 @@
+cloud/.env
+cloud/exports/
+edge/parts_log.csv
+edge/captures/
+tools/simdata_out/
+__pycache__/

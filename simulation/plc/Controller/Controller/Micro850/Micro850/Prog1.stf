@@ -1,0 +1,97 @@
+PROGRAM Prog1
+#info= QLD
+BOF
+
+
+(**)
+
+SOR  [0,1] (**) (**)  
+ BST  XIC  [1,0] (*BOOL_IN_1*) (*START*)
+   NXB  XIC  [1,1] (*Running*) (**)
+ BND
+  XIC  [2,0] (*BOOL_IN_3*) (*STOP*)  XIC  [3,0] (*BOOL_IN_4*) (*E-STOP*)  OTE  [4,0] (*Running*) (**)
+EOR [5,0]
+
+
+(**)
+
+SOR  [0,4] (**) (**)  XIC  [1,0] (*Running*) (**)  
+ BST  OTE  [2,0] (*BOOL_OUT_0*) (*entry conveyer*)
+   NXB  
+ BST  OTE  [2,1] (*BOOL_OUT_2*) (*exit conveyer*)
+   NXB  
+ BST  OTE  [2,2] (*BOOL_OUT_3*) (*Sorter 1 belt*)
+   NXB  
+ BST  OTE  [2,3] (*BOOL_OUT_5*) (*SORTER 2 BELT*)
+   NXB  
+ BST  OTE  [2,4] (*BOOL_OUT_7*) (*SORTER 3 BELT*)
+   NXB  OTE  [2,5] (*BOOL_OUT_9*) (*start light*)
+ BND
+
+ BND
+
+ BND
+
+ BND
+
+ BND
+
+EOR [3,0]
+
+
+(**)
+
+SOR  [0,11] (**) (**)  XIO  [1,0] (*Running*) (**)  OTE  [2,0] (*BOOL_OUT_11*) (*stop light*)
+EOR [3,0]
+
+
+(**)
+
+SOR  [0,13] (**) (**)  XIC  [1,0] (*Running*) (**)  XIO  [2,0] (*CYCLE_ACTIVE*) (**)  FB  [3,0] (*TON*) (*TON_1*) ( (*IN:IN*)(**) (**)  , (*PT:PT*)(*T#6S*) (**) ; (*Q:Q*)(**) (**)  , (*ET:ET*)(**) (**) )  FB  [6,0] (*TP*) (*TP_Emit*) ( (*IN:IN*)(**) (**)  , (*PT:PT*)(*T#330MS*) (**) ; (*Q:Q*)(**) (**)  , (*ET:ET*)(**) (**) )  OTE  [9,0] (*BOOL_OUT_10*) (*emitter*)
+EOR [10,0]
+
+
+(**)
+
+SOR  [0,16] (**) (**)  XIC  [1,0] (*Running*) (**)  XIO  [2,0] (*TON_Hold.Q*) (*Q*)  OTE  [3,0] (*BOOL_OUT_1*) (*stop blade*)
+EOR [4,0]
+
+
+(**)
+
+SOR  [0,18] (**) (**)  XIC  [1,0] (*Running*) (**)  FB  [2,0] (*<>*) (*5*) ( (*EN:EN*)(**) (**)  , (*i1:*)(*INT_IN_0*) (**)  , (*i2:*)(*0*) (**) ; (*o1:*)(**) (**) )  FB  [5,0] (*TON*) (*TON_Hold*) ( (*IN:IN*)(**) (**)  , (*PT:PT*)(*T#1S*) (**) ; (*Q:Q*)(**) (**)  , (*ET:ET*)(**) (**) )  FB  [8,0] (*1 gain*) (*6*) ( (*EN:EN*)(**) (**)  , (*i1:*)(*INT_IN_0*) (**) ; (*ENO:ENO*)(**) (**)  , (*o1:*)(*Last_Vision*) (**) )  OTS  [11,0] (*CYCLE_ACTIVE*) (**)
+EOR [12,0]
+
+
+(**)
+
+SOR  [0,22] (**) (**)  
+ BST  XIC  [1,0] (*TON_Hold.Q*) (*Q*)  FB  [2,0] (*=*) (*7*) ( (*EN:EN*)(**) (**)  , (*i1:*)(*INT_IN_0*) (**)  , (*i2:*)(*0*) (**) ; (*o1:*)(**) (**) )
+   NXB  XIC  [1,3] (*CYCLE_ACTIVE*) (**)  FB  [2,3] (*TON*) (*TON_Safe*) ( (*IN:IN*)(**) (**)  , (*PT:PT*)(*T#8S*) (**) ; (*Q:Q*)(**) (**)  , (*ET:ET*)(**) (**) )
+ BND
+  OTR  [5,0] (*CYCLE_ACTIVE*) (**)
+EOR [6,0]
+
+
+(**)
+
+SOR  [0,28] (**) (**)  XIC  [1,0] (*Running*) (**)  FB  [2,0] (*=*) (*8*) ( (*EN:EN*)(**) (**)  , (*i1:*)(*Last_Vision*) (**)  , (*i2:*)(*1*) (**) ; (*o1:*)(**) (**) )  OTE  [5,0] (*BOOL_OUT_4*) (*SORTER 1 TURN*)
+EOR [6,0]
+
+
+(**)
+
+SOR  [0,32] (**) (**)  XIC  [1,0] (*Running*) (**)  FB  [2,0] (*=*) (*8*) ( (*EN:EN*)(**) (**)  , (*i1:*)(*Last_Vision*) (**)  , (*i2:*)(*2*) (**) ; (*o1:*)(**) (**) )  OTE  [5,0] (*BOOL_OUT_6*) (*SORTER 2 TURN*)
+EOR [6,0]
+
+
+(**)
+
+SOR  [0,36] (**) (**)  XIC  [1,0] (*Running*) (**)  FB  [2,0] (*=*) (*8*) ( (*EN:EN*)(**) (**)  , (*i1:*)(*Last_Vision*) (**)  , (*i2:*)(*3*) (**) ; (*o1:*)(**) (**) )  OTE  [5,0] (*BOOL_OUT_8*) (*SORTER 3 TURN*)
+EOR [6,0]
+EOF
+#end_info
+#info= ID_MAX
+NextId=8
+#end_info
+END_PROGRAM

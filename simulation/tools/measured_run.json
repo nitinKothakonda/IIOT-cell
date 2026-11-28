@@ -1,0 +1,87 @@
+{
+ "source": "Recording_2026-11-24_180816.mp4 (Factory I/O Sorting Station + Micro850 simulator), 164 s, analysed at 4 fps",
+ "cycle_s_mean": 20.3,
+ "cycle_s_sd": 0.1,
+ "parts": [
+  {
+   "color": "blue",
+   "enter_s": 6.0,
+   "visible_s": 8.25,
+   "held_s": 1.0,
+   "end_xy": [
+    611,
+    651
+   ]
+  },
+  {
+   "color": "green",
+   "enter_s": 26.25,
+   "visible_s": 14.0,
+   "held_s": 1.25,
+   "end_xy": [
+    263,
+    353
+   ]
+  },
+  {
+   "color": "blue",
+   "enter_s": 46.75,
+   "visible_s": 10.5,
+   "held_s": 0.75,
+   "end_xy": [
+    436,
+    626
+   ]
+  },
+  {
+   "color": "green",
+   "enter_s": 67.0,
+   "visible_s": 13.75,
+   "held_s": 0.75,
+   "end_xy": [
+    275,
+    350
+   ]
+  },
+  {
+   "color": "green",
+   "enter_s": 87.25,
+   "visible_s": 13.75,
+   "held_s": 0.75,
+   "end_xy": [
+    267,
+    350
+   ]
+  },
+  {
+   "color": "green",
+   "enter_s": 107.5,
+   "visible_s": 13.75,
+   "held_s": 0.75,
+   "end_xy": [
+    257,
+    355
+   ]
+  },
+  {
+   "color": "green",
+   "enter_s": 127.75,
+   "visible_s": 13.75,
+   "held_s": 1.0,
+   "end_xy": [
+    270,
+    351
+   ]
+  },
+  {
+   "color": "green",
+   "enter_s": 148.0,
+   "visible_s": 13.5,
+   "held_s": 1.0,
+   "end_xy": [
+    269,
+    349
+   ]
+  }
+ ]
+}
