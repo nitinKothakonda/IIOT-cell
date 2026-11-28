@@ -1,0 +1,48 @@
+# Collector settings for the SIMULATION: Factory I/O + CCW Micro800 Simulator, everything on one Windows PC.
+# Run with:   python collector.py --config config_sim.yaml
+
+plc:
+  ip: 192.168.1.153         # the IP shown in the Micro800 Simulator window (it is this PC's own IP)
+  poll_s: 0.1
+  part_sensor_invert: false # INT_IN_0 is non-zero while a part is at the vision sensor
+
+# GLOBAL variable names in your CCW simulation program (Global Variables tab). "" = not in the program.
+tags:
+  running: Running          # run latch (rung 1 of Prog1)
+  part_count: ""            # a parts counter, if your program has one (e.g. Part_Count)
+  part_sensor: INT_IN_0     # Factory I/O vision sensor value: 0 = no part, 1-6 = part type. Each 0 -> non-zero step = 1 part
+                            # (Busy / Releasing / Part_In_cell are declared but never set by Prog1; CYCLE_ACTIVE also exists as a
+                            #  local in Prog1, so the global copy may never change: don't count with those)
+  reject_count: ""          # leave blank: the "camera" judges Quality
+  fault: ""
+
+camera:
+  enabled: true
+  source: screen            # watch Factory I/O on screen instead of a webcam
+  webcam_index: 0
+  roi: null                 # set with:  python collector.py --config config_sim.yaml --setup
+  delay_s: 0.3
+
+# Colours measured from the Sorting Station scene (Factory I/O renders "blue" parts as cyan, hue 91-94).
+# Only blue and green parts are emitted in this scene. No "metal" class: the grey floor and belt rails
+# would match it. The blue vision-sensor post is darker (hue 102-105) and is ignored by these ranges.
+classes:
+  blue:  {h: [86, 97], s: [150, 255], v: [100, 255], good: true}
+  green: {h: [38, 50], s: [150, 255], v: [90, 255],  good: false}   # the green light on the emitter (hue 56) is ignored
+
+vision:
+  min_fraction: 0.04
+  votes: 3
+
+oee:
+  ideal_cycle_s: 6.0        # fastest seconds per part in your scene; time a few parts and adjust
+  publish_every_s: 2.0
+
+mqtt:
+  enabled: false            # true once the broker, ingest and dashboard are running (README step 6)
+  host: localhost           # Mosquitto on this PC
+  port: 1883
+  tls: false
+  username: edge
+  password: change-me       # the 'edge' password of the broker in ../broker (same broker as the wafer cell)
+  topic_prefix: mfg598/group3/cell
